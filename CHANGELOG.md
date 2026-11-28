@@ -4,6 +4,12 @@ All notable changes are documented here using Keep a Changelog and Semantic Vers
 
 ## [Unreleased]
 
+## [0.4.1] - 2026-11-29
+
+### Changed
+
+- Import the starter from Sproutsite `0.5.39` and use `sproutsite@~0.5.39` in generated sites to support the `Form` component and configurable Nginx and Apache redirect rules.
+
 ## [0.4.0] - 2026-11-28
 
 ### Added
