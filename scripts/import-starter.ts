@@ -16,7 +16,7 @@ import { parseDocument } from 'yaml';
 import { filesUnder, sha256, verifySnapshot } from './starter-assets.js';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
-const commit = 'c208e89a7adb04e5a91bd9fd09a84ed9f1172f37';
+const commit = '5ef96dc0f58c11e444e5ea67cfb9202179647e43';
 const prefix = 'starters/minimal/';
 const assetRoot = 'src/package/starter-assets/';
 const skill = '.agents/skills/sproutsite-edit-page/SKILL.md';
@@ -102,7 +102,7 @@ try {
                 const starter = JSON.parse(bytes.toString('utf8')) as {
                     dependencies: Record<string, string>;
                 };
-                starter.dependencies.sproutsite = '~0.5.38';
+                starter.dependencies.sproutsite = '~0.5.39';
                 add(
                     output,
                     Buffer.from(JSON.stringify(starter, null, 4) + '\n'),

@@ -369,8 +369,13 @@ try {
             const site = parseDocument(readFileSync(sitePath, 'utf8'));
             assert.deepEqual(site.errors, []);
             assert.equal(site.getIn(['search', 'enabled']), false);
+            assert.equal(site.has('forms'), false);
+            const redirectsPath = join(project, 'src/content/redirects.yaml');
+            const redirectArtifacts = join(project, 'artifacts/redirects');
+            assert.equal(existsSync(redirectsPath), false);
             const pagefind = join(project, 'dist/pagefind');
-            if (variant === 'en' && mode === '--install') {
+            const featureFixture = variant === 'en' && mode === '--install';
+            if (featureFixture) {
                 npm(['run', 'build'], project);
                 const html = readFileSync(
                     join(project, 'dist/index.html'),
@@ -381,6 +386,17 @@ try {
                     /data-site-search-open|id="ss-site-search"/,
                 );
                 assert.equal(existsSync(pagefind), false);
+                assert.doesNotMatch(html, /<form\b/);
+                assert.equal(existsSync(redirectArtifacts), false);
+                site.set('forms', { contact: '/api/contact' });
+                writeFileSync(
+                    join(project, 'src/content/pages/03-contact.mdx'),
+                    'import { Form } from \'sproutsite/components\';\n\n## Contact\n\n<Form variant="contact" />\n',
+                );
+                writeFileSync(
+                    redirectsPath,
+                    'redirects:\n    - from: /old-home/\n      to: /\n      status: 301\n',
+                );
             }
             site.setIn(['search', 'enabled'], true);
             writeFileSync(sitePath, site.toString());
@@ -402,6 +418,34 @@ try {
                     'utf8',
                 );
                 assert.ok(html.includes(`lang="${language}"`));
+                if (featureFixture) {
+                    const form = html.match(
+                        /<form\b[^>]*action="[^"]+"[^>]*>/,
+                    )?.[0];
+                    assert.ok(form);
+                    assert.ok(form.includes(`action="${base}api/contact"`));
+                    assert.match(form, /\bmethod="post"/i);
+                    const nginx = readFileSync(
+                        join(redirectArtifacts, 'nginx.conf'),
+                        'utf8',
+                    );
+                    assert.ok(nginx.includes(`location = ${base}old-home/ {`));
+                    assert.ok(
+                        nginx.includes(`return 301 ${base}$is_args$args;`),
+                    );
+                    const apache = readFileSync(
+                        join(redirectArtifacts, 'apache.conf'),
+                        'utf8',
+                    );
+                    assert.ok(
+                        apache.includes(
+                            `RedirectMatch 301 "^${base}old-home/$" "${base}"`,
+                        ),
+                    );
+                    console.log(
+                        `PASS Form export and Nginx/Apache redirect rules → ${base}`,
+                    );
+                }
                 assert.match(html, /<button\b[^>]*\bdata-site-search-open/);
                 assert.match(html, /<dialog\b[^>]*\bid="ss-site-search"/);
                 assert.ok(
