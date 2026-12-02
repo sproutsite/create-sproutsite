@@ -264,6 +264,16 @@ try {
                 join(project, 'package.json'),
                 'utf8',
             );
+            const projectDependencies = (
+                JSON.parse(generatedPackage) as {
+                    dependencies: Record<string, string>;
+                }
+            ).dependencies;
+            assert.equal(projectDependencies.sproutsite, '~0.5.44');
+            assert.ok(
+                !existsSync(join(project, 'src/content-components.yaml')),
+                'The optional MDX component registry is created by website teams.',
+            );
             for (const file of agentFiles) {
                 assert.ok(
                     lstatSync(join(project, file)).isFile(),
@@ -350,8 +360,33 @@ try {
                 readFileSync(join(project, 'package.json'), 'utf8'),
                 generatedPackage,
             );
-            if (mode === '--install' || !fixture)
-                assert.ok(existsSync(join(project, 'package-lock.json')));
+            if (mode === '--install' || !fixture) {
+                const projectLock = JSON.parse(
+                    readFileSync(join(project, 'package-lock.json'), 'utf8'),
+                ) as {
+                    packages: Record<
+                        string,
+                        {
+                            dependencies?: Record<string, string>;
+                            version?: string;
+                        }
+                    >;
+                };
+                assert.equal(
+                    projectLock.packages['']?.dependencies?.sproutsite,
+                    projectDependencies.sproutsite,
+                );
+                const version =
+                    projectLock.packages['node_modules/sproutsite']?.version;
+                const patch = /^0\.5\.(\d+)$/.exec(version ?? '')?.[1];
+                assert.ok(
+                    patch && Number(patch) >= 44,
+                    `Expected Sproutsite ~0.5.44 in the generated lockfile, got ${version}.`,
+                );
+                console.log(
+                    `PASS ${variant} ${mode} lockfile → sproutsite@${version}`,
+                );
+            }
             assert.ok(existsSync(join(project, '.nvmrc')));
             assert.ok(existsSync(join(project, 'LICENSE-SPROUTSITE')));
             assert.ok(existsSync(join(project, 'NOTICE-SPROUTSITE')));

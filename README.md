@@ -7,7 +7,7 @@
 
 Create your own Markdown-first website with Sproutsite and Astro. The generator supplies the initial configuration, a small homepage, and editorial guidance. The installed `sproutsite` library provides the default design and components. Sproutsite contains no integrated AI agent or CMS administration interface.
 
-Requires Node.js 24 or later and npm. The starter uses `sproutsite@~0.5.39`, its public `sproutsite/starter-assets` contract and compatible Astro `^7.4.12` and MDX `^8.1.6` peers. The reviewed asset source and hashes are recorded in `templates/minimal/asset-source.json` and `asset-manifest.json`. `.nvmrc` pins Node.js 24.22.2 for generator development.
+Requires Node.js 24 or later and npm. The starter uses `sproutsite@~0.5.44`, its public `sproutsite/starter-assets` contract and compatible Astro `^7.4.12` and MDX `^8.1.6` peers. The reviewed asset source and hashes are recorded in `templates/minimal/asset-source.json` and `asset-manifest.json`. `.nvmrc` pins Node.js 24.22.2 for generator development.
 
 Use the local archive instructions below to try the starter with the local theme from this checkout.
 
@@ -110,6 +110,10 @@ Set `search.enabled: true` in `src/content/site.yaml` and run `npm run build` to
 Import `Form` from `sproutsite/components` in a numbered MDX section. To use `<Form variant="contact" />`, set `forms.contact` in `src/content/site.yaml` to your own POST endpoint. Starters ship without configured form endpoints or test keys.
 
 Add permanent redirects in `src/content/redirects.yaml` under `redirects`, with a `from` and `to` path for each rule. `npm run build` writes `artifacts/redirects/nginx.conf` and `artifacts/redirects/apache.conf`. Include the corresponding file in your server configuration when deploying.
+
+## Add local components to MDX
+
+To use a local Astro component in numbered MDX sections, create the optional `src/content-components.yaml` in your website project. Map a PascalCase name to a local `.astro` file under `src/components/`, for example `PriceList: ./src/components/PriceList.astro`. Import the component in MDX with `import PriceList from '@site-components/PriceList';`. Restart the dev server after changing the registry.
 
 ## Customize the default theme with CSS
 
