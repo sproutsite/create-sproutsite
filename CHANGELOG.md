@@ -4,6 +4,13 @@ All notable changes are documented here using Keep a Changelog and Semantic Vers
 
 ## [Unreleased]
 
+## [0.4.2] - 2026-12-02
+
+### Changed
+
+- Import the starter from Sproutsite `0.5.44` and use `sproutsite@~0.5.44` in generated sites. Verify the resolved Sproutsite version in generated lockfiles.
+- Document how website teams can register local Astro components for MDX using an optional `src/content-components.yaml`.
+
 ## [0.4.1] - 2026-11-29
 
 ### Changed
