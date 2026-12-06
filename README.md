@@ -7,7 +7,7 @@
 
 Create your own Markdown-first website with Sproutsite and Astro. The generator supplies the initial configuration, a small homepage, and editorial guidance. The installed `sproutsite` library provides the default design and components. Sproutsite contains no integrated AI agent or CMS administration interface.
 
-Requires Node.js 24 or later and npm. The starter uses `sproutsite@~0.5.44`, its public `sproutsite/starter-assets` contract and compatible Astro `^7.4.12` and MDX `^8.1.6` peers. The reviewed asset source and hashes are recorded in `templates/minimal/asset-source.json` and `asset-manifest.json`. `.nvmrc` pins Node.js 24.22.2 for generator development.
+Requires Node.js 24 or later and npm. The starter uses `sproutsite@~0.6.0`, its public `sproutsite/starter-assets` contract and compatible Astro `^7.4.12` and MDX `^8.1.6` peers. The reviewed asset source and hashes are recorded in `templates/minimal/asset-source.json` and `asset-manifest.json`. `.nvmrc` pins Node.js 24.22.2 for generator development.
 
 Use the local archive instructions below to try the starter with the local theme from this checkout.
 
@@ -144,7 +144,7 @@ node dist/index.js /absolute/path/to/my-website
 Alternatively, run `npm pack` and use the resulting archive without fetching a registry generator:
 
 ```sh
-npm exec --yes --package=/absolute/path/to/create-sproutsite-0.4.2.tgz -- create-sproutsite /absolute/path/to/my-website --language en --yes
+npm exec --yes --package=/absolute/path/to/create-sproutsite-0.4.3.tgz -- create-sproutsite /absolute/path/to/my-website --language en --yes
 ```
 
 The archive includes compiled CLI code, templates and license notices. It excludes tests, build scripts, source code and development dependencies. The generator has no runtime dependencies. Its version is independent of the installed Sproutsite version.

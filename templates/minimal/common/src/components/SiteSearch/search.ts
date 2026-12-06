@@ -34,7 +34,13 @@ interface SearchCopy {
     showcase: string;
 }
 
+interface SiteSearchDetail {
+    query: string;
+    resultCount: number;
+}
+
 const batchSize = 8;
+const searchReportDelay = 1000;
 
 function bestSection(result: ResultData, terms: Set<string>) {
     let best: SearchExcerpt | undefined;
@@ -116,9 +122,25 @@ export function setupSiteSearch(dialog: HTMLDialogElement) {
     let pagefind: Pagefind | undefined;
     let loading: Promise<Pagefind> | undefined;
     let timer: number | undefined;
+    let reportTimer: number | undefined;
+    let pendingReport: SiteSearchDetail | undefined;
+    let reportedQuery: string | undefined;
     let requestId = 0;
     let hits: Result[] = [];
     let cursor = 0;
+
+    function cancelSearchReport() {
+        window.clearTimeout(reportTimer);
+        pendingReport = undefined;
+    }
+
+    function reportSearch() {
+        const detail = pendingReport;
+        if (!detail) return;
+        cancelSearchReport();
+        reportedQuery = detail.query;
+        window.dispatchEvent(new CustomEvent('sproutsite:search', { detail }));
+    }
 
     function createResult(
         result: ResultData,
@@ -141,6 +163,7 @@ export function setupSiteSearch(dialog: HTMLDialogElement) {
         link.className = 'ss-site-search__result';
         link.href = url.href;
         link.addEventListener('click', (event) => {
+            if (!event.defaultPrevented) reportSearch();
             if (
                 !event.defaultPrevented &&
                 event.button === 0 &&
@@ -216,7 +239,7 @@ export function setupSiteSearch(dialog: HTMLDialogElement) {
         }
     }
 
-    async function search(query: string, id: number) {
+    async function search(query: string, id: number, reportAt: number) {
         if (!status) return;
         status.textContent = copy.searching;
         try {
@@ -227,6 +250,13 @@ export function setupSiteSearch(dialog: HTMLDialogElement) {
             hits = results.toSorted((left, right) => right.score - left.score);
             const label = results.length === 1 ? copy.singular : copy.plural;
             status.textContent = `${results.length} ${label} ${copy.result} “${query}”`;
+            if (query !== reportedQuery) {
+                pendingReport = { query, resultCount: results.length };
+                const remaining = reportAt - performance.now();
+                if (remaining > 0)
+                    reportTimer = window.setTimeout(reportSearch, remaining);
+                else reportSearch();
+            }
             if (results.length) await appendBatch(id);
         } catch {
             if (!pagefind) loading = undefined;
@@ -239,19 +269,26 @@ export function setupSiteSearch(dialog: HTMLDialogElement) {
         }
     }
 
-    function scheduleSearch(delay: number) {
+    function scheduleSearch(delay: number, reportDelay = searchReportDelay) {
         if (!input || !list || !more || !status || !clear) return;
         window.clearTimeout(timer);
+        cancelSearchReport();
         const id = ++requestId;
         const query = input.value.trim();
+        if (query !== reportedQuery) reportedQuery = undefined;
         clear.hidden = !input.value;
         list.replaceChildren();
         more.hidden = true;
         hits = [];
         cursor = 0;
         status.textContent = query ? '' : copy.hint;
-        if (query)
-            timer = window.setTimeout(() => void search(query, id), delay);
+        if (query) {
+            const reportAt = performance.now() + reportDelay;
+            timer = window.setTimeout(
+                () => void search(query, id, reportAt),
+                delay,
+            );
+        }
     }
 
     for (const trigger of triggers) {
@@ -270,6 +307,7 @@ export function setupSiteSearch(dialog: HTMLDialogElement) {
     dialog.addEventListener('close', () => {
         requestId++;
         window.clearTimeout(timer);
+        cancelSearchReport();
         if (opener?.getClientRects().length)
             opener.focus({ preventScroll: true });
         else
@@ -323,7 +361,7 @@ export function setupSiteSearch(dialog: HTMLDialogElement) {
     });
     form.addEventListener('submit', (event) => {
         event.preventDefault();
-        scheduleSearch(0);
+        scheduleSearch(0, 0);
     });
     more.addEventListener('click', () => void appendBatch(requestId, true));
 }

@@ -22,14 +22,14 @@ To retain a local archive for inspection after the checks pass:
 
 ```sh
 npm pack
-tar -tzf create-sproutsite-0.4.2.tgz
+tar -tzf create-sproutsite-0.4.3.tgz
 ```
 
 `npm pack` rebuilds the CLI but does not run the full release checks. The generated archive is ignored by Git. No archive command publishes anything.
 
 ## Import and verify the starter snapshot
 
-Sproutsite owns the starter sources in `starters/minimal/`. The generator pins Sproutsite tag `0.5.44` at commit `7cc5572a38588e0fc32ab29a5f6d1c3a141b1f0f`, recorded in `scripts/import-starter.ts` and the generated `templates/minimal/asset-source.json`. The importer sets the website dependency to `~0.5.44`. It reads committed Git blobs, so the upstream checkout's current branch and working files do not affect the result. It preserves placeholders and reads the public asset manifest and files, the upstream license and starter notice, and the skill and agent configuration at the same commit. The Claude skill is materialized as a regular copy of the Codex skill. The preview projects in `artifacts/starter/` are generated output.
+Sproutsite owns the starter sources in `starters/minimal/`. The generator pins Sproutsite tag `0.6.0` at commit `d2da3c928e6fe556d37e27ced116b9ea4668efbf`, recorded in `scripts/import-starter.ts` and the generated `templates/minimal/asset-source.json`. The importer sets the website dependency to `~0.6.0`. It reads committed Git blobs, so the upstream checkout's current branch and working files do not affect the result. It preserves placeholders and reads the public asset manifest and files, the upstream license and starter notice, and the skill and agent configuration at the same commit. The Claude skill is materialized as a regular copy of the Codex skill. The preview projects in `artifacts/starter/` are generated output.
 
 Each bilingual starter adds the secondary language’s pages to the primary starter and applies the corresponding `de-en` or `en-de` project overlay and site overrides. The English-first variant also reuses the translated About files from the German-first overlay. This follows Sproutsite's preview script. The generator fills the preserved placeholders when it creates the website.
 
@@ -77,8 +77,8 @@ Complete npm's authentication challenge if requested. Do not bypass lifecycle ch
 After successful publication, verify registry metadata and the user entry point from a temporary directory outside this checkout:
 
 ```sh
-npm view create-sproutsite@0.4.2 version dist-tags dist.integrity --json --registry=https://registry.npmjs.org/
-npm create sproutsite@0.4.2 smoke-website -- --language en --bilingual --yes --no-install
+npm view create-sproutsite@0.4.3 version dist-tags dist.integrity --json --registry=https://registry.npmjs.org/
+npm create sproutsite@0.4.3 smoke-website -- --language en --bilingual --yes --no-install
 ```
 
 Only after publication is verified, update README's publication status and local archive guidance to describe the released package. Create or push Git tags only when explicitly requested. Record any failed publication accurately; do not retry blindly if the registry may already contain the intended version.
