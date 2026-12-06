@@ -4,6 +4,12 @@ All notable changes are documented here using Keep a Changelog and Semantic Vers
 
 ## [Unreleased]
 
+## [0.4.3] - 2026-12-06
+
+### Changed
+
+- Import the starter from Sproutsite `0.6.0` and use `sproutsite@~0.6.0` in generated sites. New websites can add an analytics consent banner with local adapters such as Matomo or the built-in Google Analytics 4 adapter, and the starter search dispatches the `sproutsite:search` event for site-search statistics. Existing websites stay on `0.5.x` until they raise their `sproutsite` range; review the breaking changes in the Sproutsite `0.6.0` changelog first.
+
 ## [0.4.2] - 2026-12-02
 
 ### Changed
