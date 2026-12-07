@@ -4,6 +4,10 @@ All notable changes are documented here using Keep a Changelog and Semantic Vers
 
 ## [Unreleased]
 
+### Changed
+
+- Added npm keywords that describe the generator as a starter for the Sproutsite CMS.
+
 ## [0.4.3] - 2026-12-06
 
 ### Changed
