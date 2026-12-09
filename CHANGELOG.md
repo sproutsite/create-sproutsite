@@ -4,8 +4,11 @@ All notable changes are documented here using Keep a Changelog and Semantic Vers
 
 ## [Unreleased]
 
+## [0.4.4] - 2026-12-10
+
 ### Changed
 
+- Shortened the README and aligned it with the Sproutsite README: quick start, an options table, the generated files, links to the documentation on sproutsite.dev, and contributor commands. The generator and starters are unchanged from 0.4.3.
 - Added npm keywords that describe the generator as a starter for the Sproutsite CMS.
 
 ## [0.4.3] - 2026-12-06
