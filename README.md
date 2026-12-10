@@ -1,4 +1,4 @@
-# create-sproutsite
+# Create Sproutsite
 
 [![npm version](https://img.shields.io/npm/v/create-sproutsite?logo=npm)](https://www.npmjs.com/package/create-sproutsite)
 [![License](https://img.shields.io/npm/l/create-sproutsite)](https://github.com/sproutsite/create-sproutsite/blob/main/LICENSE)
@@ -7,7 +7,7 @@
 
 **The generator behind `npm create sproutsite`**
 
-`create-sproutsite` sets up a new website with [Sproutsite](https://sproutsite.dev), the Agent-first Static CMS for Astro and TypeScript. You get a small working website in English, German or both: configuration, a homepage, your own CSS file and instructions for coding agents such as Claude Code or Codex. Design and components come from the installed `sproutsite` package.
+Create Sproutsite (`create-sproutsite` on npm) sets up a new website with [Sproutsite](https://sproutsite.dev), the Agent-first Static CMS for Astro and TypeScript. You get a small working website in English, German or both: configuration, a homepage, your own CSS file and instructions for coding agents such as Claude Code or Codex. Design and components come from the installed `sproutsite` package.
 
 The generator does not initialize Git, publish or deploy anything.
 
@@ -110,7 +110,7 @@ npm run dev -- my-website --language en --yes --no-install
 
 ## License
 
-create-sproutsite is licensed under the Apache License, Version 2.0.
+Create Sproutsite is licensed under the Apache License, Version 2.0.
 
 Copyright © 2026 Björn Hempel.
 
