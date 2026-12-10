@@ -114,4 +114,9 @@ create-sproutsite is licensed under the Apache License, Version 2.0.
 
 Copyright © 2026 Björn Hempel.
 
-See [LICENSE](https://github.com/sproutsite/create-sproutsite/blob/main/LICENSE), [NOTICE](https://github.com/sproutsite/create-sproutsite/blob/main/NOTICE) and [THIRD_PARTY_NOTICES.md](https://github.com/sproutsite/create-sproutsite/blob/main/THIRD_PARTY_NOTICES.md). The software license does not grant trademark rights and does not apply to the content of your own website.
+See [LICENSE](https://github.com/sproutsite/create-sproutsite/blob/main/LICENSE) for the full license text and
+[NOTICE](https://github.com/sproutsite/create-sproutsite/blob/main/NOTICE) for attribution information.
+
+This declaration covers the generator's source code and starter templates. The neutral starter artwork is a copy of Sproutsite's first-party Apache-2.0 asset set; its upstream LICENSE and NOTICE are copied with it. Sproutsite, Astro and the other packages that a generated website installs from npm retain their own licenses. Details are recorded in [THIRD_PARTY_NOTICES.md](https://github.com/sproutsite/create-sproutsite/blob/main/THIRD_PARTY_NOTICES.md).
+
+The software license does not grant general trademark rights to the Sproutsite name, domain, or logos; see Section 6 of the license. The license does not apply to the content of your own website, and no visible Sproutsite attribution in a generated website's footer is required by Apache 2.0.
