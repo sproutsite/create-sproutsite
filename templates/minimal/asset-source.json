@@ -1,8 +1,8 @@
 {
     "packageName": "sproutsite",
-    "packageVersion": "0.6.0",
+    "packageVersion": "0.6.4",
     "publicExport": "sproutsite/starter-assets",
-    "packageMetadataSha256": "c8aa8bb02f92a3747d3ef7e811fefa51cde4ae68307224c96eb58f3a16563936",
+    "packageMetadataSha256": "868d1b0c41a29f7fe4af9fffc857e1fd24a8adbbc12e52af9c5f7a58fccca47f",
     "manifestSha256": "80daee2450703d70e7ca35d665e9e20fcdeb592a86f340bc8a4e19ee8ceb2ab4",
-    "sourceCommit": "d2da3c928e6fe556d37e27ced116b9ea4668efbf"
+    "sourceCommit": "2cb37ca7a0c0e55ec1fdde8cfa209f2dd84ee627"
 }

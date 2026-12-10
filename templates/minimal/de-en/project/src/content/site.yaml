@@ -39,6 +39,7 @@ header:
         - type: language-switcher
 footer:
     background-image: /images/footer.webp
+    builtWith: true
     text: Einblicke, Neuigkeiten und Ideen aus unserem Team.
     links:
         - label: Startseite

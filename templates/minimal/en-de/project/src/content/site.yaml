@@ -39,6 +39,7 @@ header:
         - type: language-switcher
 footer:
     background-image: /images/footer.webp
+    builtWith: true
     text: Notes, updates, and ideas from our team.
     links:
         - label: Home

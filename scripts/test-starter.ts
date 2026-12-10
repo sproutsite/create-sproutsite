@@ -269,7 +269,7 @@ try {
                     dependencies: Record<string, string>;
                 }
             ).dependencies;
-            assert.equal(projectDependencies.sproutsite, '~0.6.0');
+            assert.equal(projectDependencies.sproutsite, '~0.6.4');
             assert.ok(
                 !existsSync(join(project, 'src/content-components.yaml')),
                 'The optional MDX component registry is created by website teams.',
@@ -380,8 +380,8 @@ try {
                     projectLock.packages['node_modules/sproutsite']?.version;
                 const patch = /^0\.6\.(\d+)$/.exec(version ?? '')?.[1];
                 assert.ok(
-                    patch !== undefined,
-                    `Expected Sproutsite ~0.6.0 in the generated lockfile, got ${version}.`,
+                    patch !== undefined && Number(patch) >= 4,
+                    `Expected Sproutsite ~0.6.4 in the generated lockfile, got ${version}.`,
                 );
                 console.log(
                     `PASS ${variant} ${mode} lockfile → sproutsite@${version}`,
