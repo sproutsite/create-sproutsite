@@ -4,6 +4,12 @@ All notable changes are documented here using Keep a Changelog and Semantic Vers
 
 ## [Unreleased]
 
+## [0.4.5] - 2026-12-10
+
+### Changed
+
+- Import the starter from Sproutsite `0.6.4` and use `sproutsite@~0.6.4` in generated sites. New websites get an RSS feed for their blog articles, heading anchors that stay stable when sections are reordered, and a “Built with Sproutsite” footer link. The generated `site.yaml` contains `footer.builtWith: true`; set it to `false` to hide the link.
+
 ## [0.4.4] - 2026-12-10
 
 ### Changed
