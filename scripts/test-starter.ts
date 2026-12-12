@@ -99,7 +99,7 @@ try {
     if (fixture) {
         const source = JSON.parse(
             readFileSync(
-                join(root, 'templates/minimal/asset-source.json'),
+                join(root, 'templates/starter/asset-source.json'),
                 'utf8',
             ),
         ) as { archiveSha256?: string };
@@ -162,14 +162,14 @@ try {
         'package.json',
         'dist/index.js',
         'dist/project.js',
-        'templates/minimal/en/AGENTS.md',
-        'templates/minimal/de/AGENTS.md',
-        'templates/minimal/common/gitignore',
-        ...agentFiles.map((file) => `templates/minimal/common/${file}`),
-        'templates/minimal/asset-manifest.json',
-        'templates/minimal/asset-source.json',
+        'templates/starter/en/AGENTS.md',
+        'templates/starter/de/AGENTS.md',
+        'templates/starter/common/gitignore',
+        ...agentFiles.map((file) => `templates/starter/common/${file}`),
+        'templates/starter/asset-manifest.json',
+        'templates/starter/asset-source.json',
         ...assetManifest.files.map(
-            (asset) => `templates/minimal/common/public/${asset.path}`,
+            (asset) => `templates/starter/common/public/${asset.path}`,
         ),
     ])
         assert.ok(paths.includes(file), `Missing archive file: ${file}`);
@@ -184,7 +184,7 @@ try {
                 'THIRD_PARTY_NOTICES.md',
                 'dist/index.js',
                 'dist/project.js',
-            ].includes(path) || path.startsWith('templates/minimal/'),
+            ].includes(path) || path.startsWith('templates/starter/'),
             `Unexpected archive file: ${path}`,
         );
     const tarball = join(directory, archive.filename);

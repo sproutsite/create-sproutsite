@@ -250,7 +250,7 @@ test('asset verification rejects mismatched hashes and unlisted files', async ()
     await assert.rejects(
         verifyAssets(
             fileURLToPath(
-                new URL('../templates/minimal/common/public/', import.meta.url),
+                new URL('../templates/starter/common/public/', import.meta.url),
             ),
             corrupted,
         ),
@@ -261,7 +261,7 @@ test('asset verification rejects mismatched hashes and unlisted files', async ()
     await assert.rejects(
         verifyAssets(
             fileURLToPath(
-                new URL('../templates/minimal/common/public/', import.meta.url),
+                new URL('../templates/starter/common/public/', import.meta.url),
             ),
             missing,
         ),
@@ -314,6 +314,73 @@ test('--no-install generates both complete starters without invoking npm', async
                 false,
             );
         }
+    } finally {
+        await rm(parent, { recursive: true, force: true });
+    }
+});
+
+test('selects an official theme in the website theme without changing content', async () => {
+    const parent = await mkdtemp(join(tmpdir(), 'create-sproutsite-theme-'));
+    try {
+        const read = (target: string, file: string) =>
+            readFile(join(target, file), 'utf8');
+        const standard = join(parent, 'default');
+        await createProject({
+            directory: standard,
+            name: 'Website',
+            language: 'en',
+            bilingual: true,
+        });
+        const standardTheme = await read(
+            standard,
+            'src/themes/website/theme.ts',
+        );
+        assert.match(standardTheme, /extends: defaultTheme,/);
+        for (const theme of ['minimal', 'immersive'] as const) {
+            const target = join(parent, theme);
+            await createProject({
+                directory: target,
+                name: 'Website',
+                language: 'en',
+                bilingual: true,
+                theme,
+            });
+            const selected = await read(target, 'src/themes/website/theme.ts');
+            assert.equal(
+                selected,
+                standardTheme.replaceAll('defaultTheme', `${theme}Theme`),
+            );
+            assert.match(
+                selected,
+                new RegExp(
+                    `import \\{ ${theme}Theme, type SproutsiteTheme \\}`,
+                ),
+            );
+            for (const file of [
+                'src/content/site.yaml',
+                'src/content/pages/hero.md',
+                'astro.config.ts',
+            ])
+                assert.equal(
+                    await read(target, file),
+                    await read(standard, file),
+                    file,
+                );
+        }
+        await assert.rejects(
+            createProject({
+                directory: join(parent, 'unknown'),
+                name: 'Website',
+                language: 'en',
+                theme: 'dark' as 'minimal',
+            }),
+            /Theme must be one of default, minimal, immersive/,
+        );
+        assert.deepEqual((await readdir(parent)).sort(), [
+            'default',
+            'immersive',
+            'minimal',
+        ]);
     } finally {
         await rm(parent, { recursive: true, force: true });
     }
@@ -381,6 +448,11 @@ test('CLI requires unattended consent, rejects invalid flags, and supports help'
         /en or de/,
     );
     assert.match(run(['--yes', '--install', '--no-install']).stderr, /either/);
+    assert.match(help.stdout, /--theme <name>/);
+    assert.match(
+        run(['--yes', '--theme', 'dark', '--no-install']).stderr,
+        /default, minimal, immersive/,
+    );
     assert.notEqual(run(['--force']).status, 0);
     assert.equal(
         run(['--version']).stdout.trim(),

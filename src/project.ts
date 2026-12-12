@@ -4,15 +4,27 @@ import { fileURLToPath } from 'node:url';
 
 export type Language = 'en' | 'de';
 
+/** Official Sproutsite themes; each is exported as `<name>Theme`. */
+export const themes = ['default', 'minimal', 'immersive'] as const;
+export type Theme = (typeof themes)[number];
+
+export function isTheme(value: string): value is Theme {
+    return (themes as readonly string[]).includes(value);
+}
+
 export interface ProjectOptions {
     directory: string;
     name: string;
     language: Language;
     bilingual?: boolean;
+    /** Official theme the website extends; defaults to `default`. */
+    theme?: Theme;
 }
 
+const themeFile = 'src/themes/website/theme.ts';
+
 const templateRoot = fileURLToPath(
-    new URL('../templates/minimal/', import.meta.url),
+    new URL('../templates/starter/', import.meta.url),
 );
 
 // Only these internal text templates contain substitution tokens. Everything
@@ -114,6 +126,9 @@ async function templateFiles(
 export async function createProject(options: ProjectOptions): Promise<string> {
     if (options.language !== 'en' && options.language !== 'de')
         throw new Error('Language must be en or de.');
+    const theme = options.theme ?? 'default';
+    if (!isTheme(theme))
+        throw new Error(`Theme must be one of ${themes.join(', ')}.`);
     const name = validateName(options.name);
     const target = resolve(options.directory);
     await assertEmptyTarget(target);
@@ -189,6 +204,17 @@ export async function createProject(options: ProjectOptions): Promise<string> {
             'src/content/site.de.yaml',
             'src/pages/[...slug].astro',
         ]);
+    }
+    if (theme !== 'default') {
+        // The starter's website theme extends defaultTheme; point it at the
+        // selected official theme. Content and settings stay identical.
+        const source = output.get(themeFile)?.toString('utf8');
+        if (!source?.includes('defaultTheme'))
+            throw new Error(`Template ${themeFile} does not select a theme.`);
+        output.set(
+            themeFile,
+            Buffer.from(source.replaceAll('defaultTheme', `${theme}Theme`)),
+        );
     }
     await mkdir(target, { recursive: true });
     await assertEmptyTarget(target);

@@ -4,7 +4,7 @@ This separate package creates ordinary Astro websites using the published Sprout
 
 - Maintain first-party program logic in TypeScript only. Build the CLI to JavaScript with TypeScript; generated `dist/` JavaScript is allowed. Keep Node.js 24 as the minimum and `.nvmrc` as the local supported LTS version.
 - Keep runtime dependencies minimal. Prefer Node built-ins for argument parsing, prompts, file operations and process execution. Never interpolate user input into a shell command.
-- Keep starter files in `templates/minimal/common/`, `en/` and `de/`. Reuse Sproutsite's documented exports. Do not copy theme/components, implement new routing, or modify the dependency's content contract to suit a template.
+- Keep starter files in `templates/starter/common/`, `en/` and `de/`. Reuse Sproutsite's documented exports. Do not copy theme/components, implement new routing, or modify the dependency's content contract to suit a template.
 - Generated content, README and editorial AGENTS.md use the chosen language. Put editorial users first; technical contributor instructions are secondary. State precisely which files users edit and which pieces the library supplies.
 - Use American English (en-US) for English-language text unless explicitly requested otherwise.
 - Never overwrite populated target directories, hidden files or symlink targets. Validate user options before writing. Write new files exclusively; preserve generated files if npm installation fails and explain how to retry. Do not add an implicit destructive `--force` mode.

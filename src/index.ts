@@ -6,8 +6,11 @@ import { resolve } from 'node:path';
 import {
     assertEmptyTarget,
     createProject,
+    isTheme,
+    themes,
     validateName,
     type Language,
+    type Theme,
 } from './project.js';
 
 const help = `Create a website with Sproutsite and Astro (Node.js 24+).
@@ -19,6 +22,7 @@ Options:
   --name <name>       Website name (default: My website / Meine Website)
   --language <en|de>  Content language (default: en)
   --bilingual         Add the other language under /en/ or /de/
+  --theme <name>      default, minimal or immersive (default: default)
   --install          Install dependencies with npm
   --no-install       Create files without installing dependencies
   --yes, -y          Use defaults without interactive questions; installs by default
@@ -85,6 +89,7 @@ async function main() {
             name: { type: 'string' },
             language: { type: 'string' },
             bilingual: { type: 'boolean' },
+            theme: { type: 'string' },
             install: { type: 'boolean' },
             'no-install': { type: 'boolean' },
             yes: { type: 'boolean', short: 'y' },
@@ -116,6 +121,8 @@ async function main() {
         values.language !== 'de'
     )
         throw new Error('Language must be en or de.');
+    if (values.theme !== undefined && !isTheme(values.theme))
+        throw new Error(`Theme must be one of ${themes.join(', ')}.`);
     const interactive = Boolean(
         process.stdin.isTTY && process.stdout.isTTY && !values.yes,
     );
@@ -147,6 +154,7 @@ async function main() {
     let directory: string;
     let language: Language;
     let name: string;
+    let theme: Theme;
     let shouldInstall: boolean;
     try {
         directory =
@@ -167,6 +175,13 @@ async function main() {
                     language === 'de' ? 'Meine Website' : 'My website',
                 )),
         );
+        // Non-interactive runs keep the default theme unless --theme is set.
+        const selectedTheme =
+            values.theme ??
+            (await prompt(`Theme: ${themes.join(' / ')}`, 'default'));
+        if (!isTheme(selectedTheme))
+            throw new Error(`Theme must be one of ${themes.join(', ')}.`);
+        theme = selectedTheme;
         const response = values['no-install']
             ? 'no'
             : values.install
@@ -184,6 +199,7 @@ async function main() {
         language,
         name,
         bilingual: values.bilingual,
+        theme,
     });
     console.log(
         language === 'de'

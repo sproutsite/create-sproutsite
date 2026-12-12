@@ -77,7 +77,7 @@ if (!positionals[0]) {
         join(sourceDirectory, manifest.publicDirectory),
         manifest,
     );
-    const minimal = join(root, 'templates/minimal');
+    const starter = join(root, 'templates/starter');
     if (values.check) {
         const recorded = await verifySnapshot(root);
         assert.deepEqual(
@@ -86,7 +86,7 @@ if (!positionals[0]) {
             'Supplied package differs from vendored manifest.',
         );
         const source = JSON.parse(
-            await readFile(join(minimal, 'asset-source.json'), 'utf8'),
+            await readFile(join(starter, 'asset-source.json'), 'utf8'),
         ) as {
             packageVersion: string;
             packageMetadataSha256: string;
@@ -104,24 +104,24 @@ if (!positionals[0]) {
         // only touches the generator checkout, never an existing user website.
         const destinations = [
             ...manifest.files.map((asset) =>
-                join(minimal, 'common/public', asset.path),
+                join(starter, 'common/public', asset.path),
             ),
-            join(minimal, 'asset-manifest.json'),
-            join(minimal, 'asset-source.json'),
+            join(starter, 'asset-manifest.json'),
+            join(starter, 'asset-source.json'),
         ];
         for (const destination of destinations)
-            await checkDestination(destination, minimal);
+            await checkDestination(destination, starter);
         for (const asset of manifest.files) {
-            const target = join(minimal, 'common/public', asset.path);
+            const target = join(starter, 'common/public', asset.path);
             await mkdir(dirname(target), { recursive: true });
             await copyFile(
                 join(sourceDirectory, manifest.publicDirectory, asset.path),
                 target,
             );
         }
-        await copyFile(entry, join(minimal, 'asset-manifest.json'));
+        await copyFile(entry, join(starter, 'asset-manifest.json'));
         await writeFile(
-            join(minimal, 'asset-source.json'),
+            join(starter, 'asset-source.json'),
             JSON.stringify(
                 {
                     packageName: metadata.name,

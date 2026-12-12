@@ -124,11 +124,11 @@ export async function verifyAssets(
 }
 
 export async function verifySnapshot(root: string): Promise<AssetManifest> {
-    const minimal = join(root, 'templates/minimal');
-    const manifestFile = join(minimal, 'asset-manifest.json');
+    const starter = join(root, 'templates/starter');
+    const manifestFile = join(starter, 'asset-manifest.json');
     const manifest = await readManifest(manifestFile);
     const source = JSON.parse(
-        await readFile(join(minimal, 'asset-source.json'), 'utf8'),
+        await readFile(join(starter, 'asset-source.json'), 'utf8'),
     ) as {
         manifestSha256: string;
         packageName: string;
@@ -139,6 +139,6 @@ export async function verifySnapshot(root: string): Promise<AssetManifest> {
     assert.equal(source.publicExport, 'sproutsite/starter-assets');
     assert.match(source.packageVersion, /^\d+\.\d+\.\d+(?:-[a-zA-Z0-9.-]+)?$/);
     assert.equal(source.manifestSha256, sha256(await readFile(manifestFile)));
-    await verifyAssets(join(minimal, 'common/public'), manifest);
+    await verifyAssets(join(starter, 'common/public'), manifest);
     return manifest;
 }

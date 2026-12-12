@@ -4,6 +4,14 @@ All notable changes are documented here using Keep a Changelog and Semantic Vers
 
 ## [Unreleased]
 
+### Added
+
+- `--theme <default|minimal|immersive>` and an interactive question select one of Sproutsite's official themes. The generated `src/themes/website/theme.ts` extends the chosen theme; content and settings are the same for every theme. Without the option, non-interactive runs keep `default`. Requires a Sproutsite release that exports `minimalTheme` and `immersiveTheme`; until the starter import moves to that release, only `default` builds.
+
+### Changed
+
+- Renamed the internal template directory from `templates/minimal/` to `templates/starter/`, so it is not confused with the Minimal theme. Generated websites are unchanged.
+
 ## [0.4.5] - 2026-12-10
 
 ### Changed

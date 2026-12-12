@@ -76,8 +76,8 @@ function readBlob(path: string): Buffer {
 
 const stagedRoot = await mkdtemp(join(tmpdir(), 'create-sproutsite-import-'));
 try {
-    const staged = join(stagedRoot, 'templates/minimal');
-    const destination = join(root, 'templates/minimal');
+    const staged = join(stagedRoot, 'templates/starter');
+    const destination = join(root, 'templates/starter');
     const outputs = new Map<string, Buffer>();
     function add(path: string, bytes: Buffer): void {
         assert.ok(

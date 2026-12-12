@@ -31,6 +31,7 @@ The generator asks for a website name and whether to install dependencies. Conti
 | --------------------- | ----------------------------------------------------------------- |
 | `--language <en\|de>` | Content language. Default: `en`.                                  |
 | `--bilingual`         | Adds the other language under `/en/` or `/de/`.                   |
+| `--theme <name>`      | `default`, `minimal` or `immersive`. Default: `default`.          |
 | `--name <name>`       | Website name. Default: `My website` or `Meine Website`.           |
 | `--install`           | Installs dependencies with npm.                                   |
 | `--no-install`        | Creates the files only. Run `npm install` later.                  |
