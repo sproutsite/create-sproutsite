@@ -1,6 +1,6 @@
 # Deine Website
 
-Diese Website verwendet das Standard-Theme von Sproutsite und einen deutschen Inhaltsstarter. Die deutsche Startseite liegt direkt unter `/`.
+Diese Website verwendet eines der offiziellen Themes von Sproutsite und einen deutschen Inhaltsstarter. Die deutsche Startseite liegt direkt unter `/`.
 
 ```sh
 npm install
@@ -25,7 +25,7 @@ Für diesen deutschen Starter unter `/` stehen `i18n.locale` und `i18n.defaultLo
 
 ## Theme anpassen
 
-Der Starter wählt `src/themes/website/theme.ts` in `astro.config.ts` aus. Für reine Stiländerungen nutze `src/styles/custom.css`. Ein Theme mit `extends: defaultTheme` kann einzelne Komponenten ersetzen. Ein eigenständiges Theme ohne `extends` liefert alle dokumentierten Slots und sein eigenes CSS. Über `defaultTheme.components` kannst du einzelne mitgelieferte Komponenten ausdrücklich übernehmen.
+Der Starter wählt `src/themes/website/theme.ts` in `astro.config.ts` aus. Es leitet von einem der offiziellen Themes ab: Default (`defaultTheme`), Minimal (`minimalTheme`) oder Immersive (`immersiveTheme`). Ändere dort Import und `extends`, um zu wechseln. Inhalte und `site.yaml` bleiben gleich. Für reine Stiländerungen nutze `src/styles/custom.css`. Ein Theme mit `extends: defaultTheme` kann einzelne Komponenten ersetzen. Ein eigenständiges Theme ohne `extends` liefert alle dokumentierten Slots und sein eigenes CSS. Über `defaultTheme.components` kannst du einzelne mitgelieferte Komponenten ausdrücklich übernehmen.
 
 Verweise im Deskriptor mit `new URL('relativer/pfad', import.meta.url)` auf vorhandene lokale `.astro`- und `.css`-Dateien. Der Starter wählt seinen eigenen Header und Footer aus und erbt die übrigen Komponenten. Wenn du einen Eintrag entfernst, greift wieder die geerbte Komponente. `components.Header` und `components.Footer` in der Astro-Konfiguration haben Vorrang vor dem Theme. Landingpages lassen den Header weg. Die Theme-Auswahl steht in `astro.config.ts`, redaktionelle Einstellungen bleiben in `site.yaml`.
 
@@ -35,7 +35,7 @@ Starte den Dev-Server nach Änderungen am Deskriptor, an Pfaden oder an der CSS-
 
 ## Darstellung mit CSS anpassen
 
-Passe das Standard-Theme in `src/styles/custom.css` an. Das auskommentierte Card-Beispiel lässt die anfängliche Darstellung unverändert. Sproutsite lädt zuerst das CSS des Basis-Themes, dann das CSS des abgeleiteten Themes und schließlich die Dateien unter `styles` in `astro.config.ts` in Listenreihenfolge. Kaskade und Spezifität gelten weiterhin. Regeln in `@layer components` können gegen höhere DaisyUI- oder Utility-Ebenen verlieren. Farben und Typografie bleiben in `src/content/site.yaml`. Deine CSS-Dateien bleiben bei Paketupdates erhalten. Änderungen an eingebundenen Dateien aktualisieren die Entwicklungsvorschau. Starte den Dev-Server nach Änderungen an der Dateiliste neu. Fehlende oder ungültige CSS-Pfade führen zu einem Fehler.
+Passe das gewählte Theme in `src/styles/custom.css` an. Das auskommentierte Card-Beispiel lässt die anfängliche Darstellung unverändert. Sproutsite lädt zuerst das CSS des Basis-Themes, dann das CSS des abgeleiteten Themes und schließlich die Dateien unter `styles` in `astro.config.ts` in Listenreihenfolge. Kaskade und Spezifität gelten weiterhin. Regeln in `@layer components` können gegen höhere DaisyUI- oder Utility-Ebenen verlieren. Farben und Typografie bleiben in `src/content/site.yaml`. Deine CSS-Dateien bleiben bei Paketupdates erhalten. Änderungen an eingebundenen Dateien aktualisieren die Entwicklungsvorschau. Starte den Dev-Server nach Änderungen an der Dateiliste neu. Fehlende oder ungültige CSS-Pfade führen zu einem Fehler.
 
 ```sh
 npm run check

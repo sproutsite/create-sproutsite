@@ -1,6 +1,6 @@
 # Your website
 
-This website uses Sproutsite's default theme and an English content starter.
+This website uses one of Sproutsite's official themes and an English content starter.
 
 ```sh
 npm install
@@ -25,7 +25,7 @@ Keep `i18n.locale` and `i18n.defaultLocale` set to `en`, with `i18n.locales: [en
 
 ## Customize the theme
 
-The starter selects `src/themes/website/theme.ts` in `astro.config.ts`. Use `src/styles/custom.css` for visual changes, a theme with `extends: defaultTheme` to replace selected components, or an independent theme without `extends` for a complete implementation. An independent theme supplies every documented slot and its own CSS. You can reuse specific entries explicitly through `defaultTheme.components`.
+The starter selects `src/themes/website/theme.ts` in `astro.config.ts`. It extends one of the official themes Default (`defaultTheme`), Minimal (`minimalTheme`) or Immersive (`immersiveTheme`); change the import and `extends` there to switch. Content and `site.yaml` stay the same. Use `src/styles/custom.css` for visual changes, a theme with `extends: defaultTheme` to replace selected components, or an independent theme without `extends` for a complete implementation. An independent theme supplies every documented slot and its own CSS. You can reuse specific entries explicitly through `defaultTheme.components`.
 
 In the descriptor, point to existing local `.astro` and `.css` files with `new URL('relative/path', import.meta.url)`. The starter selects its own Header and Footer and inherits the remaining components. Removing either entry from the descriptor restores that inherited component. Astro configuration can also set `components.Header` or `components.Footer` to take precedence over the theme. Landing pages omit the header. Theme selection belongs in `astro.config.ts`; editorial settings remain in `site.yaml`.
 
@@ -35,7 +35,7 @@ Restart the dev server after changing the descriptor, paths or CSS list. Edits t
 
 ## Customize the design
 
-Edit `src/styles/custom.css` to adjust the default theme. The commented Card example leaves the initial appearance intact. Sproutsite loads base theme CSS, derived theme CSS, then the files listed under `styles` in `astro.config.ts`, in list order. The cascade and specificity still apply, and rules in `@layer components` can lose to higher DaisyUI or utility layers. Keep colors and typography in `src/content/site.yaml`. Your CSS files survive Sproutsite package updates. Edits to registered CSS files update the development preview. Restart the dev server after changing the file list. Missing or invalid CSS paths cause an error.
+Edit `src/styles/custom.css` to adjust the selected theme. The commented Card example leaves the initial appearance intact. Sproutsite loads base theme CSS, derived theme CSS, then the files listed under `styles` in `astro.config.ts`, in list order. The cascade and specificity still apply, and rules in `@layer components` can lose to higher DaisyUI or utility layers. Keep colors and typography in `src/content/site.yaml`. Your CSS files survive Sproutsite package updates. Edits to registered CSS files update the development preview. Restart the dev server after changing the file list. Missing or invalid CSS paths cause an error.
 
 ```sh
 npm run check
