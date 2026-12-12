@@ -378,9 +378,10 @@ try {
                 );
                 const version =
                     projectLock.packages['node_modules/sproutsite']?.version;
-                const patch = /^0\.6\.(\d+)$/.exec(version ?? '')?.[1];
+                // Any 0.7.x satisfies the tilde range ~0.7.0.
+                const patch = /^0\.7\.(\d+)$/.exec(version ?? '')?.[1];
                 assert.ok(
-                    patch !== undefined && Number(patch) >= 4,
+                    patch !== undefined,
                     `Expected Sproutsite ~0.7.0 in the generated lockfile, got ${version}.`,
                 );
                 console.log(
