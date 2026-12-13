@@ -1,9 +1,9 @@
 # Create Sproutsite
 
-[![npm version](https://img.shields.io/npm/v/create-sproutsite?logo=npm)](https://www.npmjs.com/package/create-sproutsite)
-[![License](https://img.shields.io/npm/l/create-sproutsite)](https://github.com/sproutsite/create-sproutsite/blob/main/LICENSE)
-[![Node.js version](https://img.shields.io/node/v/create-sproutsite?logo=nodedotjs)](https://www.npmjs.com/package/create-sproutsite)
-[![Documentation](https://img.shields.io/badge/docs-sproutsite.dev-0875C9)](https://sproutsite.dev/documentation/)
+[![npm version](https://img.shields.io/npm/v/create-sproutsite?label=npm&logo=npm&color=blue)](https://www.npmjs.com/package/create-sproutsite)
+[![Node.js version](https://img.shields.io/node/v/create-sproutsite?label=node&logo=nodedotjs&logoColor=white&color=5FA04E)](https://www.npmjs.com/package/create-sproutsite)
+[![License](https://img.shields.io/github/license/sproutsite/create-sproutsite?label=license&color=yellow)](https://github.com/sproutsite/create-sproutsite/blob/main/LICENSE)
+[![Documentation](https://img.shields.io/badge/docs-sproutsite.dev-0B1F3A)](https://sproutsite.dev/documentation/)
 
 **The generator behind `npm create sproutsite`**
 
