@@ -4,6 +4,8 @@ All notable changes are documented here using Keep a Changelog and Semantic Vers
 
 ## [Unreleased]
 
+## [0.5.2] - 2026-12-14
+
 ### Added
 
 - New websites include a legal notice and a privacy policy, linked in the footer: `/legal-notice/` and `/privacy-policy/` in English, `/impressum/` and `/datenschutz/` in German. They read the operator and hosting details from `.env`; copy the supplied `.env.dist` and enter your own details. Until then, both pages show marked example data and `npm run build` ends with a warning that lists them (`legalPlaceholders: 'warn'` in `astro.config.ts`). The texts describe a static website without cookies or analytics and are not legal advice. Existing websites can add these pages by following the Sproutsite guide on contact and legal details.
