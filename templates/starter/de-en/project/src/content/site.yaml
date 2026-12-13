@@ -46,3 +46,7 @@ footer:
     links:
         - label: Startseite
           href: /
+        - label: Impressum
+          href: /impressum/
+        - label: Datenschutz
+          href: /datenschutz/

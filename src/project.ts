@@ -143,9 +143,9 @@ export async function createProject(options: ProjectOptions): Promise<string> {
     const output = new Map<string, Buffer>();
     async function addLayer(
         layer: string,
-        replacements: readonly string[] = [],
+        replacements: readonly string[] | ((file: string) => boolean) = [],
         selectedDirectory?: string,
-        excludedFile?: string,
+        excluded?: (file: string) => boolean,
     ): Promise<void> {
         const directory = join(templateRoot, layer);
         const source = selectedDirectory
@@ -155,12 +155,14 @@ export async function createProject(options: ProjectOptions): Promise<string> {
             const file = selectedDirectory
                 ? join(selectedDirectory, entry)
                 : entry;
-            if (file.split('\\').join('/') === excludedFile) continue;
+            const path = file.split('\\').join('/');
+            if (excluded?.(path)) continue;
             const destination = file === 'gitignore' ? '.gitignore' : file;
-            if (
-                output.has(destination) &&
-                !replacements.includes(destination.split('\\').join('/'))
-            )
+            const replaceable =
+                typeof replacements === 'function'
+                    ? replacements(path)
+                    : replacements.includes(path);
+            if (output.has(destination) && !replaceable)
                 throw new Error(`Duplicate template file: ${destination}`);
             const content = await readFile(join(directory, file));
             if (!tokenTemplates.has(`${layer}/${file.split('\\').join('/')}`)) {
@@ -189,11 +191,17 @@ export async function createProject(options: ProjectOptions): Promise<string> {
     if (options.bilingual) {
         const germanFirst = options.language === 'de';
         const secondary = germanFirst ? 'en' : 'de';
+        // Every page directory has one unsuffixed page.yaml. The German-only
+        // starter's copies repeat its German metadata, so bilingual websites
+        // keep the English file: German first replaces them, English first
+        // skips them.
+        const pageMetadata = (file: string) =>
+            file.split('/').at(-1) === 'page.yaml';
         await addLayer(
             secondary,
-            germanFirst ? ['src/content/pages/page.yaml'] : [],
+            germanFirst ? pageMetadata : [],
             'src/content/pages',
-            germanFirst ? undefined : 'src/content/pages/page.yaml',
+            germanFirst ? undefined : pageMetadata,
         );
         if (!germanFirst)
             await addLayer('de-en/project', [], 'src/content/pages/about');

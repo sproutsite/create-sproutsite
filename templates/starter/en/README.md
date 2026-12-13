@@ -23,6 +23,20 @@ Open the generated project in Codex or Claude Code and ask the agent to create, 
 
 Keep `i18n.locale` and `i18n.defaultLocale` set to `en`, with `i18n.locales: [en]`, for this English starter at `/`. External-link settings are `links.external.newTab` and `links.external.icon`. No blog configuration is generated; if you add one, use `blog.hero.title`, `blog.hero.eyebrow`, `blog.hero.description` and `blog.articles.heading`.
 
+## Legal notice and privacy policy
+
+The starter includes a legal notice (`/legal-notice/`) and a privacy policy (`/privacy-policy/`), both linked in the footer. Your details come from `.env`:
+
+```sh
+cp .env.dist .env
+```
+
+Enter your name, address and email, plus your hosting provider and server location; LinkedIn is optional. Then restart `npm run dev`. While details are missing or still contain example values, both pages show marked example data, and `npm run build` ends with a warning that lists the affected pages. Publish the website only when this warning no longer appears. `.env` is not committed; `.env.dist` contains example values only.
+
+The texts describe a static website without cookies or analytics that visitors can contact by email. Update them when you add anything that processes personal data, such as a contact form, visitor statistics, embedded videos or maps. Add required details such as a company register entry or VAT ID if they apply to you. The templates are not legal advice.
+
+[Contact and legal details guide](https://sproutsite.dev/documentation/getting-started/your-website/contact-and-legal/)
+
 ## Customize the theme
 
 Choose the official look with `theme` in `src/content/site.yaml`: `default`, `minimal` or `immersive`. Restart `npm run dev` after a change; content stays the same. The starter's own theme `src/themes/website/theme.ts` is selected in `astro.config.ts` and extends `siteTheme`, the theme named in `site.yaml`. Use `src/styles/custom.css` for visual changes, a theme with `extends: defaultTheme` to replace selected components, or an independent theme without `extends` for a complete implementation. An independent theme supplies every documented slot and its own CSS. You can reuse specific entries explicitly through `defaultTheme.components`.
@@ -47,7 +61,7 @@ Set your real production URL before deployment. Deploy the complete `dist/` dire
 
 The artwork belongs to your project's files. Sproutsite package updates do not replace it. Omit a page background to inherit that default, or set `background-image: null` to disable it. Preserve `public/LICENSE.txt` and `public/NOTICE.txt` when redistributing the supplied Apache-2.0 artwork. No visible attribution or Sproutsite wordmark is required. Review appearance, contrast and sharing previews after replacing artwork.
 
-Sproutsite remains an installed dependency, not a copied theme. Commit `package-lock.json` after installation. The starter restricts Sproutsite upgrades to the tested `0.5.x` line; review version changes before upgrading beyond it.
+Sproutsite remains an installed dependency, not a copied theme. Commit `package-lock.json` after installation. The starter restricts Sproutsite upgrades to the tested `0.7.x` line; review version changes before upgrading beyond it.
 
 The website package is private to prevent accidental npm publication. Your own content remains yours; choose its licensing separately. Sproutsite and the original starter templates are Apache-2.0; see LICENSE-SPROUTSITE and NOTICE-SPROUTSITE for the supplied starter files. Dependency licenses and trademark rights remain separate.
 

@@ -23,6 +23,20 @@ Für diesen deutschen Starter unter `/` stehen `i18n.locale` und `i18n.defaultLo
 
 Öffne das erzeugte Projekt in Codex oder Claude Code und bitte den Agenten, eine Seite anzulegen, zu bearbeiten, zu verschieben oder zu löschen. Beide nutzen dazu den mitgelieferten Skill `sproutsite-edit-page` und schlagen öffentliche Dokumentation beim Sproutsite-MCP nach. Claude Code kann beim ersten Zugriff um Freigabe des Projekt-MCP-Servers bitten. Projektinhalte bleiben lokal.
 
+## Impressum und Datenschutz
+
+Der Starter enthält ein Impressum (`/impressum/`) und eine Datenschutzerklärung (`/datenschutz/`), beide im Footer verlinkt. Deine Angaben kommen aus `.env`:
+
+```sh
+cp .env.dist .env
+```
+
+Trage dort Name, Anschrift und E-Mail sowie Hosting-Anbieter und Serverstandort ein; LinkedIn ist optional. Starte danach `npm run dev` neu. Solange Angaben fehlen oder noch Beispielwerte enthalten, zeigen beide Seiten markierte Beispieldaten, und `npm run build` endet mit einer Warnung, die die betroffenen Seiten nennt. Veröffentliche die Website erst, wenn diese Warnung nicht mehr erscheint. `.env` wird nicht committet; `.env.dist` enthält nur Beispielwerte.
+
+Die Texte beschreiben eine statische Website ohne Cookies und Statistik, die per E-Mail erreichbar ist. Passe sie an, wenn du etwas ergänzt, das personenbezogene Daten verarbeitet, etwa ein Kontaktformular, Besucherstatistik, eingebettete Videos oder Karten. Ergänze Pflichtangaben wie Handelsregister oder Umsatzsteuer-ID, wenn sie für dich gelten. Die Vorlagen ersetzen keine Rechtsberatung.
+
+[Anleitung zu Kontakt und Rechtlichem](https://sproutsite.dev/de/dokumentation/einstieg/deine-website/kontakt-und-betreiberangaben/)
+
 ## Theme anpassen
 
 Das offizielle Aussehen wählst du mit `theme` in `src/content/site.yaml`: `default`, `minimal` oder `immersive`. Starte `npm run dev` nach einer Änderung neu; die Inhalte bleiben gleich. Das eigene Theme des Starters, `src/themes/website/theme.ts`, ist in `astro.config.ts` ausgewählt und erbt von `siteTheme`, dem in `site.yaml` genannten Theme. Für reine Stiländerungen nutze `src/styles/custom.css`. Ein Theme mit `extends: defaultTheme` kann einzelne Komponenten ersetzen. Ein eigenständiges Theme ohne `extends` liefert alle dokumentierten Slots und sein eigenes CSS. Über `defaultTheme.components` kannst du einzelne mitgelieferte Komponenten ausdrücklich übernehmen.
@@ -47,7 +61,7 @@ Setze vor der Veröffentlichung die echte Produktionsadresse. Lade den gesamten 
 
 Die Grafiken sind eigene Projektdateien und werden durch Sproutsite-Paketupdates nicht ersetzt. Ohne eigene Hintergrundangabe erbt eine Seite diese Vorgabe, `background-image: null` deaktiviert sie. Erhalte `public/LICENSE.txt` und `public/NOTICE.txt`, wenn du die mitgelieferten Apache-2.0-Grafiken weiterverbreitest. Sichtbare Namensnennung oder eine Sproutsite-Wortmarke sind nicht vorgeschrieben. Prüfe nach einem Austausch Darstellung, Kontraste und Link-Vorschauen.
 
-Sproutsite bleibt eine installierte Abhängigkeit; das Theme wird nicht kopiert. Committe nach der Installation auch `package-lock.json`. Der Starter begrenzt Sproutsite-Updates auf die getestete `0.5.x`-Reihe. Prüfe Änderungen, bevor du darüber hinaus aktualisierst.
+Sproutsite bleibt eine installierte Abhängigkeit; das Theme wird nicht kopiert. Committe nach der Installation auch `package-lock.json`. Der Starter begrenzt Sproutsite-Updates auf die getestete `0.7.x`-Reihe. Prüfe Änderungen, bevor du darüber hinaus aktualisierst.
 
 Das Website-Paket ist privat, um eine versehentliche npm-Veröffentlichung zu verhindern. Über die Lizenz deiner eigenen Inhalte entscheidest du selbst. Sproutsite und die ursprünglichen Startervorlagen stehen unter Apache-2.0; für die mitgelieferten Dateien liegen LICENSE-SPROUTSITE und NOTICE-SPROUTSITE bei. Lizenzen von Abhängigkeiten und Markenrechte bleiben getrennt.
 

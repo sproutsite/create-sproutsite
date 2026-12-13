@@ -54,6 +54,7 @@ npm create sproutsite@latest meine-website -- --language de --bilingual --name "
 
 ```text
 my-website/
+├── .env.dist               # example legal details; copy to .env and fill in
 ├── astro.config.ts         # Sproutsite configuration and your CSS files
 ├── AGENTS.md               # instructions for coding agents
 ├── README.md               # how to edit, check and publish your website
@@ -63,12 +64,14 @@ my-website/
     ├── styles/custom.css   # your own CSS
     └── content/
         ├── site.yaml       # name, production URL, theme, navigation, footer, colors
-        └── pages/          # homepage with hero and numbered sections
+        └── pages/          # homepage, legal notice and privacy policy
 ```
 
 To switch the look later, change `theme` in `src/content/site.yaml` and restart `npm run dev`.
 
-The supplied artwork is neutral and first-party. No contact details, analytics, AI services or external fonts are added. Before you publish, replace the production URL `https://example.com` in `src/content/site.yaml`.
+The legal notice and privacy policy are linked in the footer and read your details from `.env`. Until you copy `.env.dist` to `.env` and enter your own details, both pages show marked example data and `npm run build` warns. The texts describe a static website without cookies or analytics; adapt them to your website. They are not legal advice.
+
+The supplied artwork is neutral and first-party. No analytics, AI services or external fonts are added. Before you publish, replace the production URL `https://example.com` in `src/content/site.yaml` and enter your legal details.
 
 ## Next steps
 
@@ -80,11 +83,12 @@ The supplied artwork is neutral and first-party. No contact details, analytics, 
 | Add search, a contact form or a blog | [Search](https://sproutsite.dev/documentation/getting-started/your-website/search/) · [Forms](https://sproutsite.dev/documentation/getting-started/your-website/forms/) · [Blog](https://sproutsite.dev/documentation/getting-started/your-website/blog/) |
 | Adjust the design                    | [Small design changes](https://sproutsite.dev/documentation/getting-started/your-website/theme-overrides/) · [Your own theme](https://sproutsite.dev/documentation/getting-started/your-website/custom-theme/)                                            |
 | Work with a coding agent             | [Coding agents](https://sproutsite.dev/documentation/getting-started/your-website/coding-agents/)                                                                                                                                                         |
+| Enter your legal details             | [Contact and legal details](https://sproutsite.dev/documentation/getting-started/your-website/contact-and-legal/)                                                                                                                                         |
 | Publish the website                  | [Deployment](https://sproutsite.dev/documentation/getting-started/your-website/deployment/)                                                                                                                                                               |
 
 ## Versions
 
-New websites depend on Sproutsite with a tilde range, currently `~0.7.4`, together with Astro `^7.4.12` and `@astrojs/mdx` `^8.1.6`. `npm update` then installs new Sproutsite patch versions. The generator has its own version number and no runtime dependencies.
+New websites depend on Sproutsite with a tilde range, currently `~0.7.5`, together with Astro `^7.4.12` and `@astrojs/mdx` `^8.1.6`. `npm update` then installs new Sproutsite patch versions. The generator has its own version number and no runtime dependencies.
 
 ## Contributing
 

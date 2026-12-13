@@ -20,6 +20,20 @@ Setze vor der Veröffentlichung deine Domain in `src/content/site.yaml` und übe
 
 [Anleitung für mehrsprachige Websites](https://sproutsite.dev/de/dokumentation/einstieg/deine-website/sprachen/)
 
+## Impressum und Datenschutz
+
+Der Starter enthält ein Impressum (`/impressum/`, englisch `/en/legal-notice/`) und eine Datenschutzerklärung (`/datenschutz/`, englisch `/en/privacy-policy/`), beide im Footer verlinkt. Deine Angaben kommen aus `.env`:
+
+```sh
+cp .env.dist .env
+```
+
+Trage dort Name, Anschrift und E-Mail sowie Hosting-Anbieter und Serverstandort ein; LinkedIn ist optional. Starte danach `npm run dev` neu. Solange Angaben fehlen oder noch Beispielwerte enthalten, zeigen beide Seiten markierte Beispieldaten, und `npm run build` endet mit einer Warnung, die die betroffenen Seiten nennt. Veröffentliche die Website erst, wenn diese Warnung nicht mehr erscheint. `.env` wird nicht committet; `.env.dist` enthält nur Beispielwerte.
+
+Die Texte beschreiben eine statische Website ohne Cookies und Statistik, die per E-Mail erreichbar ist. Passe sie an, wenn du etwas ergänzt, das personenbezogene Daten verarbeitet, etwa ein Kontaktformular, Besucherstatistik, eingebettete Videos oder Karten. Ergänze Pflichtangaben wie Handelsregister oder Umsatzsteuer-ID, wenn sie für dich gelten. Die Vorlagen ersetzen keine Rechtsberatung.
+
+[Anleitung zu Kontakt und Rechtlichem](https://sproutsite.dev/de/dokumentation/einstieg/deine-website/kontakt-und-betreiberangaben/)
+
 ## Website-Suche aktivieren
 
 Setze `search.enabled: true` in `src/content/site.yaml`. Führe `npm run build` aus, damit der Index in `dist/pagefind/` entsteht. Starte dann `npm run dev` oder `npm run preview` und klicke auf die Lupe. Erzeuge den Index nach Inhaltsänderungen neu und veröffentliche den vollständigen Ordner `dist/`. Der Dialog sucht in der gewählten Sprache.

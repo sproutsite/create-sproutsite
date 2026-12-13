@@ -43,3 +43,7 @@ footer:
     links:
         - label: Home
           href: /
+        - label: Legal notice
+          href: /legal-notice/
+        - label: Privacy policy
+          href: /privacy-policy/

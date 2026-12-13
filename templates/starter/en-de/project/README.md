@@ -19,6 +19,20 @@ Before publishing, set your production URL in `src/content/site.yaml` and run `n
 
 [Guide to multilingual websites](https://sproutsite.dev/documentation/getting-started/your-website/languages/)
 
+## Legal notice and privacy policy
+
+The starter includes a legal notice (`/legal-notice/`, German `/de/impressum/`) and a privacy policy (`/privacy-policy/`, German `/de/datenschutz/`), both linked in the footer. Your details come from `.env`:
+
+```sh
+cp .env.dist .env
+```
+
+Enter your name, address and email, plus your hosting provider and server location; LinkedIn is optional. Then restart `npm run dev`. While details are missing or still contain example values, both pages show marked example data, and `npm run build` ends with a warning that lists the affected pages. Publish the website only when this warning no longer appears. `.env` is not committed; `.env.dist` contains example values only.
+
+The texts describe a static website without cookies or analytics that visitors can contact by email. Update them when you add anything that processes personal data, such as a contact form, visitor statistics, embedded videos or maps. Add required details such as a company register entry or VAT ID if they apply to you. The templates are not legal advice.
+
+[Contact and legal details guide](https://sproutsite.dev/documentation/getting-started/your-website/contact-and-legal/)
+
 ## Enable site search
 
 Set `search.enabled: true` in `src/content/site.yaml`. Run `npm run build` to generate `dist/pagefind/`, then start `npm run dev` or `npm run preview` and click the magnifying glass. Rebuild after changing searchable content and deploy the complete `dist/` directory. The dialog searches in the active language.

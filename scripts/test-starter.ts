@@ -87,7 +87,8 @@ function npm(args: string[], cwd: string, capture = false, base = '/') {
         0,
         result.stderr || `npm ${args.join(' ')} failed`,
     );
-    return result.stdout;
+    // Astro may log warnings to either stream.
+    return `${result.stdout ?? ''}\n${result.stderr ?? ''}`;
 }
 try {
     const assetManifest = await verifySnapshot(root);
@@ -271,7 +272,7 @@ try {
                     dependencies: Record<string, string>;
                 }
             ).dependencies;
-            assert.equal(projectDependencies.sproutsite, '~0.7.4');
+            assert.equal(projectDependencies.sproutsite, '~0.7.5');
             assert.ok(
                 !existsSync(join(project, 'src/content-components.yaml')),
                 'The optional MDX component registry is created by website teams.',
@@ -380,11 +381,11 @@ try {
                 );
                 const version =
                     projectLock.packages['node_modules/sproutsite']?.version;
-                // Any 0.7.x from 0.7.4 satisfies the tilde range ~0.7.4.
+                // Any 0.7.x from 0.7.5 satisfies the tilde range ~0.7.5.
                 const patch = /^0\.7\.(\d+)$/.exec(version ?? '')?.[1];
                 assert.ok(
-                    patch !== undefined && Number(patch) >= 4,
-                    `Expected Sproutsite ~0.7.4 in the generated lockfile, got ${version}.`,
+                    patch !== undefined && Number(patch) >= 5,
+                    `Expected Sproutsite ~0.7.5 in the generated lockfile, got ${version}.`,
                 );
                 console.log(
                     `PASS ${variant} ${mode} lockfile → sproutsite@${version}`,
@@ -439,7 +440,37 @@ try {
             site.setIn(['search', 'enabled'], true);
             writeFileSync(sitePath, site.toString());
             for (const base of ['/', '/demo/']) {
-                npm(['run', 'build'], project, false, base);
+                // Without .env the legal pages build with marked examples.
+                const buildOutput = npm(['run', 'build'], project, true, base);
+                const legalPages =
+                    language === 'de'
+                        ? ['impressum', 'datenschutz']
+                        : ['legal-notice', 'privacy-policy'];
+                const warning =
+                    /Example legal details are published on ([^\n]+)/.exec(
+                        buildOutput,
+                    )?.[1];
+                for (const page of legalPages)
+                    assert.ok(
+                        warning?.includes(`/${page}/`),
+                        `The build must warn about example data on /${page}/.`,
+                    );
+                for (const page of legalPages) {
+                    const legalHtml = readFileSync(
+                        join(project, 'dist', page, 'index.html'),
+                        'utf8',
+                    );
+                    assert.ok(
+                        legalHtml.includes('data-sproutsite-placeholder'),
+                        `${page} must show marked example data`,
+                    );
+                    assert.ok(
+                        readFileSync(join(project, 'dist/index.html'), 'utf8')
+                            .match(/<footer\b[\s\S]*?<\/footer>/)?.[0]
+                            .includes(`href="${base}${page}/"`),
+                        `footer must link to ${page}`,
+                    );
+                }
                 const searchIndex = JSON.parse(
                     readFileSync(join(pagefind, 'pagefind-entry.json'), 'utf8'),
                 ) as { languages: Record<string, { page_count: number }> };

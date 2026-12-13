@@ -60,7 +60,7 @@ test('generates an English site with safe names and packaged components', async 
         };
         assert.equal(manifest.name, 'website-with-spaces');
         assert.equal(manifest.private, true);
-        assert.equal(manifest.dependencies.sproutsite, '~0.7.4');
+        assert.equal(manifest.dependencies.sproutsite, '~0.7.5');
         assert.ok(
             (
                 await readFile(
@@ -132,6 +132,101 @@ test('generates German content at the root using existing locale conventions', a
             await readFile(join(parent, 'AGENTS.md'), 'utf8'),
             /Redaktionelle Regeln/,
         );
+    } finally {
+        await rm(parent, { recursive: true, force: true });
+    }
+});
+
+test('every variant includes the legal pages, footer links and .env.dist', async () => {
+    const parent = await mkdtemp(join(tmpdir(), 'create-sproutsite-legal-'));
+    try {
+        const read = (target: string, file: string) =>
+            readFile(join(target, file), 'utf8');
+        for (const [language, bilingual] of [
+            ['en', false],
+            ['de', false],
+            ['en', true],
+            ['de', true],
+        ] as const) {
+            const target = join(parent, `${language}-${bilingual}`);
+            await createProject({
+                directory: target,
+                name: 'Website',
+                language,
+                bilingual,
+            });
+            const label = `${language}${bilingual ? ' bilingual' : ''}`;
+            const env = await read(target, '.env.dist');
+            assert.match(env, /^LEGAL_NAME="Max Mustermann"$/m, label);
+            assert.match(env, /^LEGAL_LINKEDIN=""$/m, label);
+            assert.match(env, /^PRIVACY_HOST_NAME=/m, label);
+            assert.match(
+                await read(target, '.gitignore'),
+                /^!\.env\.dist$/m,
+                label,
+            );
+            assert.match(
+                await read(target, 'astro.config.ts'),
+                /legalPlaceholders: 'warn'/,
+                label,
+            );
+            const pages = 'src/content/pages/';
+            const hasEnglish = language === 'en' || bilingual;
+            const hasGerman = language === 'de' || bilingual;
+            // The unsuffixed metadata is English whenever English is present.
+            assert.match(
+                await read(target, pages + 'legal-notice/page.yaml'),
+                hasEnglish ? /^title: Legal notice$/m : /^title: Impressum$/m,
+                label,
+            );
+            assert.match(
+                await read(target, pages + 'privacy-policy/page.yaml'),
+                hasEnglish
+                    ? /^title: Privacy policy$/m
+                    : /^title: Datenschutz$/m,
+                label,
+            );
+            if (hasGerman) {
+                assert.match(
+                    await read(target, pages + 'legal-notice/page.de.yaml'),
+                    /^url: impressum$/m,
+                    label,
+                );
+                assert.match(
+                    await read(
+                        target,
+                        pages + 'privacy-policy/02-hosting.de.mdx',
+                    ),
+                    /<PrivacyInfrastructure \/>/,
+                    label,
+                );
+            }
+            if (hasEnglish)
+                assert.match(
+                    await read(target, pages + 'legal-notice/01-provider.mdx'),
+                    /<LegalIdentity \/>/,
+                    label,
+                );
+            const configs = [
+                await read(target, 'src/content/site.yaml'),
+                ...(bilingual
+                    ? [
+                          await read(
+                              target,
+                              `src/content/site.${language === 'de' ? 'en' : 'de'}.yaml`,
+                          ),
+                      ]
+                    : []),
+            ].join('\n');
+            for (const link of [
+                ...(hasEnglish ? ['/legal-notice/', '/privacy-policy/'] : []),
+                ...(hasGerman ? ['/impressum/', '/datenschutz/'] : []),
+            ])
+                assert.ok(
+                    configs.includes(`href: ${link}`),
+                    `${label}: ${link}`,
+                );
+        }
     } finally {
         await rm(parent, { recursive: true, force: true });
     }
