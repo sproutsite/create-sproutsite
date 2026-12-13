@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url';
 
 export type Language = 'en' | 'de';
 
-/** Official Sproutsite themes; each is exported as `<name>Theme`. */
+/** Official Sproutsite themes, selected with `theme` in site.yaml. */
 export const themes = ['default', 'minimal', 'immersive'] as const;
 export type Theme = (typeof themes)[number];
 
@@ -17,11 +17,11 @@ export interface ProjectOptions {
     name: string;
     language: Language;
     bilingual?: boolean;
-    /** Official theme the website extends; defaults to `default`. */
+    /** Official theme written to site.yaml; defaults to `default`. */
     theme?: Theme;
 }
 
-const themeFile = 'src/themes/website/theme.ts';
+const siteFile = 'src/content/site.yaml';
 
 const templateRoot = fileURLToPath(
     new URL('../templates/starter/', import.meta.url),
@@ -206,15 +206,16 @@ export async function createProject(options: ProjectOptions): Promise<string> {
         ]);
     }
     if (theme !== 'default') {
-        // The starter's website theme extends defaultTheme; point it at the
-        // selected official theme. Content and settings stay identical.
-        const source = output.get(themeFile)?.toString('utf8');
-        if (!source?.includes('defaultTheme'))
-            throw new Error(`Template ${themeFile} does not select a theme.`);
-        output.set(
-            themeFile,
-            Buffer.from(source.replaceAll('defaultTheme', `${theme}Theme`)),
+        // The starter's website theme extends siteTheme, so the fixed
+        // `theme: default` line in site.yaml selects the official theme.
+        const source = output.get(siteFile)?.toString('utf8');
+        const selected = source?.replace(
+            /^theme: default$/m,
+            `theme: ${theme}`,
         );
+        if (!source || selected === source)
+            throw new Error(`Template ${siteFile} does not select a theme.`);
+        output.set(siteFile, Buffer.from(selected!));
     }
     await mkdir(target, { recursive: true });
     await assertEmptyTarget(target);

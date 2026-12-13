@@ -225,6 +225,8 @@ try {
                     '--language',
                     language,
                     ...(bilingual ? ['--bilingual'] : []),
+                    // One variant without a baseline exercises the theme option.
+                    ...(variant === 'en-de' ? ['--theme', 'minimal'] : []),
                     '--yes',
                     mode,
                 ],
@@ -269,7 +271,7 @@ try {
                     dependencies: Record<string, string>;
                 }
             ).dependencies;
-            assert.equal(projectDependencies.sproutsite, '~0.7.0');
+            assert.equal(projectDependencies.sproutsite, '~0.7.4');
             assert.ok(
                 !existsSync(join(project, 'src/content-components.yaml')),
                 'The optional MDX component registry is created by website teams.',
@@ -378,11 +380,11 @@ try {
                 );
                 const version =
                     projectLock.packages['node_modules/sproutsite']?.version;
-                // Any 0.7.x satisfies the tilde range ~0.7.0.
+                // Any 0.7.x from 0.7.4 satisfies the tilde range ~0.7.4.
                 const patch = /^0\.7\.(\d+)$/.exec(version ?? '')?.[1];
                 assert.ok(
-                    patch !== undefined,
-                    `Expected Sproutsite ~0.7.0 in the generated lockfile, got ${version}.`,
+                    patch !== undefined && Number(patch) >= 4,
+                    `Expected Sproutsite ~0.7.4 in the generated lockfile, got ${version}.`,
                 );
                 console.log(
                     `PASS ${variant} ${mode} lockfile → sproutsite@${version}`,
@@ -662,6 +664,28 @@ try {
                     readFileSync(join(project, 'dist/sitemap.xml'), 'utf8'),
                     new RegExp(`<loc>https://example.com${base}</loc>`),
                 );
+                if (variant === 'en-de') {
+                    assert.match(
+                        readFileSync(
+                            join(project, 'src/content/site.yaml'),
+                            'utf8',
+                        ),
+                        /^theme: minimal$/m,
+                    );
+                    const css = readdirSync(join(project, 'dist/_astro'))
+                        .filter((file) => file.endsWith('.css'))
+                        .map((file) =>
+                            readFileSync(
+                                join(project, 'dist/_astro', file),
+                                'utf8',
+                            ),
+                        )
+                        .join('');
+                    assert.ok(
+                        css.includes('#2f6b5a'),
+                        'theme: minimal in site.yaml did not select the Minimal theme.',
+                    );
+                }
                 console.log(
                     `PASS packed generator → ${variant} ${mode} → ${base} build, branding, binary hashes, hero, metadata, sitemap and errors.`,
                 );

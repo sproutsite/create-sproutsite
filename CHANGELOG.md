@@ -4,6 +4,10 @@ All notable changes are documented here using Keep a Changelog and Semantic Vers
 
 ## [Unreleased]
 
+### Changed
+
+- Import the starter from Sproutsite `0.7.4` and use `sproutsite@~0.7.4` in generated sites. `--theme` and the interactive question now write the choice to `theme` in `src/content/site.yaml`; the generated `src/themes/website/theme.ts` extends `siteTheme` and is the same for every theme. Switch the look later by changing that one line and restarting `npm run dev`. Existing websites keep working; to use the field, set `extends: siteTheme` in their `theme.ts` as described in the Sproutsite theme guide.
+
 ## [0.5.0] - 2026-12-12
 
 ### Added

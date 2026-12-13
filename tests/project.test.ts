@@ -60,7 +60,7 @@ test('generates an English site with safe names and packaged components', async 
         };
         assert.equal(manifest.name, 'website-with-spaces');
         assert.equal(manifest.private, true);
-        assert.equal(manifest.dependencies.sproutsite, '~0.7.0');
+        assert.equal(manifest.dependencies.sproutsite, '~0.7.4');
         assert.ok(
             (
                 await readFile(
@@ -319,7 +319,7 @@ test('--no-install generates both complete starters without invoking npm', async
     }
 });
 
-test('selects an official theme in the website theme without changing content', async () => {
+test('selects an official theme in site.yaml without changing content', async () => {
     const parent = await mkdtemp(join(tmpdir(), 'create-sproutsite-theme-'));
     try {
         const read = (target: string, file: string) =>
@@ -331,11 +331,12 @@ test('selects an official theme in the website theme without changing content', 
             language: 'en',
             bilingual: true,
         });
-        const standardTheme = await read(
-            standard,
-            'src/themes/website/theme.ts',
+        const standardSite = await read(standard, 'src/content/site.yaml');
+        assert.match(standardSite, /^theme: default$/m);
+        assert.match(
+            await read(standard, 'src/themes/website/theme.ts'),
+            /extends: siteTheme,/,
         );
-        assert.match(standardTheme, /extends: defaultTheme,/);
         for (const theme of ['minimal', 'immersive'] as const) {
             const target = join(parent, theme);
             await createProject({
@@ -345,19 +346,13 @@ test('selects an official theme in the website theme without changing content', 
                 bilingual: true,
                 theme,
             });
-            const selected = await read(target, 'src/themes/website/theme.ts');
             assert.equal(
-                selected,
-                standardTheme.replaceAll('defaultTheme', `${theme}Theme`),
-            );
-            assert.match(
-                selected,
-                new RegExp(
-                    `import \\{ ${theme}Theme, type SproutsiteTheme \\}`,
-                ),
+                await read(target, 'src/content/site.yaml'),
+                standardSite.replace(/^theme: default$/m, `theme: ${theme}`),
             );
             for (const file of [
-                'src/content/site.yaml',
+                'src/themes/website/theme.ts',
+                'src/content/site.de.yaml',
                 'src/content/pages/hero.md',
                 'astro.config.ts',
             ])
@@ -367,6 +362,17 @@ test('selects an official theme in the website theme without changing content', 
                     file,
                 );
         }
+        const german = join(parent, 'german');
+        await createProject({
+            directory: german,
+            name: 'Website',
+            language: 'de',
+            theme: 'minimal',
+        });
+        assert.match(
+            await read(german, 'src/content/site.yaml'),
+            /^theme: minimal$/m,
+        );
         await assert.rejects(
             createProject({
                 directory: join(parent, 'unknown'),
@@ -378,6 +384,7 @@ test('selects an official theme in the website theme without changing content', 
         );
         assert.deepEqual((await readdir(parent)).sort(), [
             'default',
+            'german',
             'immersive',
             'minimal',
         ]);
