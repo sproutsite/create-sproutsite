@@ -102,7 +102,7 @@ try {
                 const starter = JSON.parse(bytes.toString('utf8')) as {
                     dependencies: Record<string, string>;
                 };
-                starter.dependencies.sproutsite = '~0.7.5';
+                starter.dependencies.sproutsite = '~0.8.0';
                 add(
                     output,
                     Buffer.from(JSON.stringify(starter, null, 4) + '\n'),

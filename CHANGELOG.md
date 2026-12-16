@@ -4,6 +4,10 @@ All notable changes are documented here using Keep a Changelog and Semantic Vers
 
 ## [Unreleased]
 
+### Changed
+
+- New websites use `sproutsite@~0.8.0`. Sproutsite `0.8.0` hides the feed area below the blog article list unless `blog.subscribe` is set in `src/content/site.yaml` (`simple` for a small link, `full` for a box with the feed address and a copy button); the RSS feed and its HTML head link stay in place. Existing websites stay on `0.7.x` until they raise their `sproutsite` range; review the Sproutsite `0.8.0` changelog first.
+
 ## [0.5.2] - 2026-12-14
 
 ### Added
