@@ -22,7 +22,7 @@ To retain a local archive for inspection after the checks pass:
 
 ```sh
 npm pack
-tar -tzf create-sproutsite-0.5.2.tgz
+tar -tzf create-sproutsite-0.6.0.tgz
 ```
 
 `npm pack` rebuilds the CLI but does not run the full release checks. The generated archive is ignored by Git. No archive command publishes anything.
