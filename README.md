@@ -1,11 +1,21 @@
-# Create Sproutsite
+<h1 align="center">
+    <picture>
+        <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/sproutsite/sproutsite/main/public/brand/sproutsite-logo-horizontal-dark.svg">
+        <img src="https://raw.githubusercontent.com/sproutsite/sproutsite/main/public/brand/sproutsite-logo-horizontal-light.svg" alt="Sproutsite" width="400">
+    </picture>
+</h1>
+
+<div align="center">
 
 [![npm version](https://img.shields.io/npm/v/create-sproutsite?label=npm&logo=npm&color=blue)](https://www.npmjs.com/package/create-sproutsite)
 [![Node.js version](https://img.shields.io/node/v/create-sproutsite?label=node&logo=nodedotjs&logoColor=white&color=5FA04E)](https://www.npmjs.com/package/create-sproutsite)
 [![License](https://img.shields.io/github/license/sproutsite/create-sproutsite?label=license&color=yellow)](https://github.com/sproutsite/create-sproutsite/blob/main/LICENSE)
+[![Website](https://img.shields.io/badge/website-sproutsite.dev-0F9D8C)](https://sproutsite.dev/)
 [![Documentation](https://img.shields.io/badge/docs-sproutsite.dev-0B1F3A)](https://sproutsite.dev/documentation/)
 
-**The generator behind `npm create sproutsite`**
+</div>
+
+**Create Sproutsite — The generator behind `npm create sproutsite`**
 
 Create Sproutsite (`create-sproutsite` on npm) sets up a new website with [Sproutsite](https://sproutsite.dev), the Agent-first Static CMS for Astro and TypeScript. You get a small working website in English, German or both: configuration, a homepage, your own CSS file and instructions for coding agents such as Claude Code or Codex. Design and components come from the installed `sproutsite` package.
 
