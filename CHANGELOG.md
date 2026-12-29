@@ -4,6 +4,8 @@ All notable changes are documented here using Keep a Changelog and Semantic Vers
 
 ## [Unreleased]
 
+## [0.6.1] - 2026-12-29
+
 ### Changed
 
 - Import the starter from Sproutsite `0.8.14` (commit `2ecdcc2`). The site search of new websites leaves out pages with `noindex: true` in their `page.yaml`, as the sitemap does. Existing websites with search can copy `src/search/integration.ts` from the Sproutsite starter.
