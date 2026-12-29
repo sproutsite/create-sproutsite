@@ -5,3 +5,5 @@ dist/
 .env.*
 !.env.example
 !.env.dist
+src/content/site.local.yaml
+src/content/site.*.local.yaml

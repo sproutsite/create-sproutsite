@@ -16,7 +16,7 @@ import { parseDocument } from 'yaml';
 import { filesUnder, sha256, verifySnapshot } from './starter-assets.js';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
-const commit = 'f2108bb764cd27b4e862b90040157c93055652c0';
+const commit = '2ecdcc2c4385bb89e8500c39308771c5770ed332';
 const prefix = 'starters/website/';
 const assetRoot = 'src/package/starter-assets/';
 const skill = '.agents/skills/sproutsite-edit-page/SKILL.md';

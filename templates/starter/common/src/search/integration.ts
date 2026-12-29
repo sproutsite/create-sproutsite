@@ -8,6 +8,7 @@ const pagefindLicenses = new URL(
     '../LICENSE/',
     import.meta.resolve('pagefind'),
 );
+const noindexMeta = /<meta\s+name="robots"\s+content="[^"]*\bnoindex\b/i;
 const types: Record<string, string> = {
     '.js': 'text/javascript; charset=utf-8',
     '.json': 'application/json; charset=utf-8',
@@ -110,6 +111,8 @@ export function siteSearch(
                         if (/\/(?:404|500)\/$/.test(url) || !includePage(url))
                             continue;
                         const content = await readFile(page, 'utf8');
+                        // Pages with `noindex: true` in page.yaml stay out of the search, as they do from the sitemap.
+                        if (noindexMeta.test(content)) continue;
                         const result = await index.addHTMLFile({
                             url,
                             content,

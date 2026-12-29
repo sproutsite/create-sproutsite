@@ -4,6 +4,12 @@ All notable changes are documented here using Keep a Changelog and Semantic Vers
 
 ## [Unreleased]
 
+### Changed
+
+- Import the starter from Sproutsite `0.8.14` (commit `2ecdcc2`). The site search of new websites leaves out pages with `noindex: true` in their `page.yaml`, as the sitemap does. Existing websites with search can copy `src/search/integration.ts` from the Sproutsite starter.
+- `.env.dist` lists the optional `LEGAL_PHONE` for the legal notice and `GOOGLE_MAPS_EMBED_KEY` for Google maps with `MapEmbed`.
+- `.gitignore` excludes the private overlays `src/content/site.local.yaml` and `src/content/site.<locale>.local.yaml`.
+
 ## [0.6.0] - 2026-12-16
 
 ### Changed
