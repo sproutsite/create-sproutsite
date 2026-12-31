@@ -4,6 +4,8 @@ All notable changes are documented here using Keep a Changelog and Semantic Vers
 
 ## [Unreleased]
 
+## [0.7.0] - 2026-12-31
+
 ### Added
 
 - `--theme` and the interactive theme question accept `warm`, `studio` and `tech` besides `default`, `minimal` and `immersive`.
