@@ -60,7 +60,7 @@ test('generates an English site with safe names and packaged components', async 
         };
         assert.equal(manifest.name, 'website-with-spaces');
         assert.equal(manifest.private, true);
-        assert.equal(manifest.dependencies.sproutsite, '~0.8.0');
+        assert.equal(manifest.dependencies.sproutsite, '~0.8.23');
         assert.ok(
             (
                 await readFile(
@@ -432,7 +432,13 @@ test('selects an official theme in site.yaml without changing content', async ()
             await read(standard, 'src/themes/website/theme.ts'),
             /extends: siteTheme,/,
         );
-        for (const theme of ['minimal', 'immersive'] as const) {
+        for (const theme of [
+            'minimal',
+            'immersive',
+            'warm',
+            'studio',
+            'tech',
+        ] as const) {
             const target = join(parent, theme);
             await createProject({
                 directory: target,
@@ -475,13 +481,16 @@ test('selects an official theme in site.yaml without changing content', async ()
                 language: 'en',
                 theme: 'dark' as 'minimal',
             }),
-            /Theme must be one of default, minimal, immersive/,
+            /Theme must be one of default, minimal, immersive, warm, studio, tech/,
         );
         assert.deepEqual((await readdir(parent)).sort(), [
             'default',
             'german',
             'immersive',
             'minimal',
+            'studio',
+            'tech',
+            'warm',
         ]);
     } finally {
         await rm(parent, { recursive: true, force: true });
@@ -553,7 +562,7 @@ test('CLI requires unattended consent, rejects invalid flags, and supports help'
     assert.match(help.stdout, /--theme <name>/);
     assert.match(
         run(['--yes', '--theme', 'dark', '--no-install']).stderr,
-        /default, minimal, immersive/,
+        /default, minimal, immersive, warm, studio, tech/,
     );
     assert.notEqual(run(['--force']).status, 0);
     assert.equal(

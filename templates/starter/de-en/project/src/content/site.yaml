@@ -1,7 +1,7 @@
 name: __SITE_NAME_YAML__
 url: https://example.com
 base: /
-# Official look: default, minimal or immersive. Restart npm run dev after a change.
+# Official look: default, minimal, immersive, warm, studio or tech. Restart npm run dev after a change.
 theme: default
 i18n:
     locale: de

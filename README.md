@@ -37,17 +37,17 @@ The generator asks for a website name, the theme and whether to install dependen
 
 ## Options
 
-| Option                | What it does                                                            |
-| --------------------- | ----------------------------------------------------------------------- |
-| `--language <en\|de>` | Content language. Default: `en`.                                        |
-| `--bilingual`         | Adds the other language under `/en/` or `/de/`.                         |
-| `--theme <name>`      | Official look: `default`, `minimal` or `immersive`. Default: `default`. |
-| `--name <name>`       | Website name. Default: `My website` or `Meine Website`.                 |
-| `--install`           | Installs dependencies with npm.                                         |
-| `--no-install`        | Creates the files only. Run `npm install` later.                        |
-| `--yes`, `-y`         | Accepts the defaults without questions and installs dependencies.       |
-| `--help`, `-h`        | Shows all options.                                                      |
-| `--version`, `-v`     | Shows the generator version.                                            |
+| Option                | What it does                                                                                      |
+| --------------------- | ------------------------------------------------------------------------------------------------- |
+| `--language <en\|de>` | Content language. Default: `en`.                                                                  |
+| `--bilingual`         | Adds the other language under `/en/` or `/de/`.                                                   |
+| `--theme <name>`      | Official look: `default`, `minimal`, `immersive`, `warm`, `studio` or `tech`. Default: `default`. |
+| `--name <name>`       | Website name. Default: `My website` or `Meine Website`.                                           |
+| `--install`           | Installs dependencies with npm.                                                                   |
+| `--no-install`        | Creates the files only. Run `npm install` later.                                                  |
+| `--yes`, `-y`         | Accepts the defaults without questions and installs dependencies.                                 |
+| `--help`, `-h`        | Shows all options.                                                                                |
+| `--version`, `-v`     | Shows the generator version.                                                                      |
 
 A German website with English translations, without questions:
 
@@ -98,7 +98,7 @@ The supplied artwork is neutral and first-party. No analytics, AI services or ex
 
 ## Versions
 
-New websites depend on Sproutsite with a tilde range, currently `~0.8.0`, together with Astro `^7.4.12` and `@astrojs/mdx` `^8.1.6`. `npm update` then installs new Sproutsite patch versions. The generator has its own version number and no runtime dependencies.
+New websites depend on Sproutsite with a tilde range, currently `~0.8.23`, together with Astro `^7.4.12` and `@astrojs/mdx` `^8.1.6`. `npm update` then installs new Sproutsite patch versions. The generator has its own version number and no runtime dependencies.
 
 ## Contributing
 

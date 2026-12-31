@@ -5,7 +5,14 @@ import { fileURLToPath } from 'node:url';
 export type Language = 'en' | 'de';
 
 /** Official Sproutsite themes, selected with `theme` in site.yaml. */
-export const themes = ['default', 'minimal', 'immersive'] as const;
+export const themes = [
+    'default',
+    'minimal',
+    'immersive',
+    'warm',
+    'studio',
+    'tech',
+] as const;
 export type Theme = (typeof themes)[number];
 
 export function isTheme(value: string): value is Theme {

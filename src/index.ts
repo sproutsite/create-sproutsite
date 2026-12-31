@@ -22,7 +22,8 @@ Options:
   --name <name>       Website name (default: My website / Meine Website)
   --language <en|de>  Content language (default: en)
   --bilingual         Add the other language under /en/ or /de/
-  --theme <name>      default, minimal or immersive (default: default)
+  --theme <name>      default, minimal, immersive, warm, studio or tech
+                      (default: default)
   --install          Install dependencies with npm
   --no-install       Create files without installing dependencies
   --yes, -y          Use defaults without interactive questions; installs by default

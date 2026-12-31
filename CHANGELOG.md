@@ -4,6 +4,15 @@ All notable changes are documented here using Keep a Changelog and Semantic Vers
 
 ## [Unreleased]
 
+### Added
+
+- `--theme` and the interactive theme question accept `warm`, `studio` and `tech` besides `default`, `minimal` and `immersive`.
+
+### Changed
+
+- Import the starter from Sproutsite `0.8.23` (commit `ad4de95`). The comments in `src/content/site.yaml`, `README.md` and `AGENTS.md` list all six official themes.
+- New websites use `sproutsite@~0.8.23`, the first range that contains all six themes. Existing websites on `~0.8.0` already receive these patch versions with `npm update`.
+
 ## [0.6.1] - 2026-12-29
 
 ### Changed
