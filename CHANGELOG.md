@@ -4,6 +4,14 @@ All notable changes are documented here using Keep a Changelog and Semantic Vers
 
 ## [Unreleased]
 
+## [0.7.1] - 2027-01-01
+
+### Changed
+
+- Import the starter from Sproutsite `0.8.25` (commit `dfa837e`). The bundled `NOTICE-SPROUTSITE` and `public/NOTICE.txt` name the copyright years 2026–2027.
+- New websites use `sproutsite@~0.8.25`, which includes `blog.pagination` and `blog.loadMore` for longer blogs. Existing websites on an earlier `~0.8.x` range already receive these patch versions with `npm update`.
+- The `NOTICE` of the generator names the copyright years 2026–2027.
+
 ## [0.7.0] - 2026-12-31
 
 ### Added
