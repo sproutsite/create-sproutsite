@@ -129,7 +129,7 @@ npm run dev -- my-website --language en --yes --no-install
 
 Create Sproutsite is licensed under the Apache License, Version 2.0.
 
-Copyright © 2026 Björn Hempel.
+Copyright © 2026–2027 Björn Hempel.
 
 See [LICENSE](https://github.com/sproutsite/create-sproutsite/blob/main/LICENSE) for the full license text and
 [NOTICE](https://github.com/sproutsite/create-sproutsite/blob/main/NOTICE) for attribution information.
