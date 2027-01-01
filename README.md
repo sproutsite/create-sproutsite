@@ -98,7 +98,7 @@ The supplied artwork is neutral and first-party. No analytics, AI services or ex
 
 ## Versions
 
-New websites depend on Sproutsite with a tilde range, currently `~0.8.23`, together with Astro `^7.4.12` and `@astrojs/mdx` `^8.1.6`. `npm update` then installs new Sproutsite patch versions. The generator has its own version number and no runtime dependencies.
+New websites depend on Sproutsite with a tilde range, currently `~0.8.25`, together with Astro `^7.4.12` and `@astrojs/mdx` `^8.1.6`. `npm update` then installs new Sproutsite patch versions. The generator has its own version number and no runtime dependencies.
 
 ## Contributing
 

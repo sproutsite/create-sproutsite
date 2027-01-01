@@ -22,14 +22,14 @@ To retain a local archive for inspection after the checks pass:
 
 ```sh
 npm pack
-tar -tzf create-sproutsite-0.7.0.tgz
+tar -tzf create-sproutsite-0.7.1.tgz
 ```
 
 `npm pack` rebuilds the CLI but does not run the full release checks. The generated archive is ignored by Git. No archive command publishes anything.
 
 ## Import and verify the starter snapshot
 
-Sproutsite owns the starter sources in `starters/website/`. The generator pins Sproutsite commit `ad4de9530bf21eade01cc993d4af990c82ede037` (release `0.8.23`), recorded in `scripts/import-starter.ts` and the generated `templates/starter/asset-source.json`. The importer sets the website dependency to `~0.8.23`; a new website installs the newest `0.8.x` release from `0.8.23` on. It reads committed Git blobs, so the upstream checkout's current branch and working files do not affect the result. It preserves placeholders and reads the public asset manifest and files, the upstream license and starter notice, and the skill and agent configuration at the same commit. The Claude skill is materialized as a regular copy of the Codex skill. The preview projects in `artifacts/starter/` are generated output.
+Sproutsite owns the starter sources in `starters/website/`. The generator pins Sproutsite commit `dfa837e7ff40fa7cc49d128b3afc518bd573ea8b` (release `0.8.25`), recorded in `scripts/import-starter.ts` and the generated `templates/starter/asset-source.json`. The importer sets the website dependency to `~0.8.23`; a new website installs the newest `0.8.x` release from `0.8.23` on. It reads committed Git blobs, so the upstream checkout's current branch and working files do not affect the result. It preserves placeholders and reads the public asset manifest and files, the upstream license and starter notice, and the skill and agent configuration at the same commit. The Claude skill is materialized as a regular copy of the Codex skill. The preview projects in `artifacts/starter/` are generated output.
 
 Each bilingual starter adds the secondary language’s pages to the primary starter and applies the corresponding `de-en` or `en-de` project overlay and site overrides. The English-first variant also reuses the translated About files from the German-first overlay. Every page directory keeps one unsuffixed `page.yaml`: the German-only starter's copies repeat its German metadata, so bilingual websites keep the English file. This follows Sproutsite's preview script. The generator fills the preserved placeholders when it creates the website.
 
